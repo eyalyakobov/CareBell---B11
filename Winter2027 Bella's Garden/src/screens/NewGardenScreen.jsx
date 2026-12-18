@@ -11,7 +11,7 @@ function NewGardenScreen({ onNavigate }) {
   return (
     <ScreenLayout title="New garden">
       {created ? (
-        <p className="bg-white p-4 text-xl font-bold">The garden "{gardenName}" was created! 🌱</p>
+        <p className="bg-white p-4 text-xl font-bold">The garden "{gardenName}" was created!</p>
       ) : (
         <div className="w-full bg-white p-6 flex flex-col gap-4 text-xl">
           <label className="flex flex-col gap-2 font-semibold">
@@ -20,7 +20,7 @@ function NewGardenScreen({ onNavigate }) {
               className="border border-gray-300 p-3"
               value={gardenName}
               onChange={e => setGardenName(e.target.value)}
-              placeholder="e.g. The Levi Family Garden"
+              placeholder="e.g. Morning Walk Friends"
             />
           </label>
           <label className="flex flex-col gap-2 font-semibold">

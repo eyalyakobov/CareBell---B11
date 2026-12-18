@@ -1,48 +1,36 @@
 import ScreenLayout from '../components/ScreenLayout.jsx';
 import MenuButton from '../components/MenuButton.jsx';
 import { activities } from '../data/fakeData.js';
+import { DropIcon } from '../components/Icons.jsx';
 
 // Screen 5: Today's activities.
-// Bella suggests 1-3 small tasks. Activities are recorded automatically by CareBell,
-// so in this prototype the "Go" button stands for doing the activity in CareBell.
+// Bella suggests a few activities as big buttons. CareBell records them automatically,
+// so in this prototype pressing a card stands for doing the activity in CareBell.
 function ActivitiesScreen({ recordedToday, onRecord, onNavigate }) {
-  // One suggestion of each kind: exercise, social, memories
-  const suggestions = activities.filter(a => ['exercise', 'call', 'memory'].includes(a.id));
+  const suggestions = activities.filter(a => ['movement', 'videoCall', 'games', 'bella'].includes(a.id));
+  const waterToday = recordedToday.reduce((sum, item) => sum + item.water, 0);
 
   return (
-    <ScreenLayout title="Today's activities" subtitle="Everything you do in CareBell waters your tree">
-      <div className="w-full bg-white p-4 flex flex-col gap-3">
-        <p className="text-xl font-bold">👩 Bella suggests for today</p>
+    <ScreenLayout title="Today's activities" subtitle="Bella suggests for today">
+      <div className="w-full grid grid-cols-2 gap-4">
         {suggestions.map(activity => (
-          <div key={activity.id} className="flex items-center justify-between gap-4 border-t pt-3">
-            <div>
-              <p className="text-lg font-bold">{activity.name}</p>
-              <p className="text-gray-600">
-                Waters your tree +{activity.water} 💧{activity.note && ` · ${activity.note}`}
-              </p>
-            </div>
-            <button
-              className="bg-[#235a38] text-white text-lg font-bold px-5 py-2 cursor-pointer"
-              onClick={() => onRecord(activity)}
-            >
-              Go
-            </button>
-          </div>
+          <button
+            key={activity.id}
+            className="bg-white border-2 border-[#235a38] rounded-2xl p-6 flex flex-col items-center gap-3 cursor-pointer hover:bg-[#e3f3e3]"
+            onClick={() => onRecord(activity)}
+          >
+            <span className="text-2xl font-bold text-center">{activity.name}</span>
+            <span className="bg-[#235a38] text-white text-lg font-bold px-4 py-1 rounded-full">
+              +{activity.water} <DropIcon />
+            </span>
+          </button>
         ))}
       </div>
 
-      <div className="w-full bg-white p-4">
-        <p className="text-xl font-bold mb-2">Recorded today automatically</p>
-        {/* Show only the 5 latest so the list stays short */}
-        {recordedToday.length === 0 ? (
-          <p className="text-gray-600">Nothing yet today, and that's okay 🌱</p>
-        ) : (
-          <ul className="flex flex-col gap-1">
-            {recordedToday.slice(-5).reverse().map((item, i) => (
-              <li key={i}>✅ {item.time} · {item.name} (+{item.water} 💧)</li>
-            ))}
-          </ul>
-        )}
+      <div className="w-full bg-white p-4 text-xl font-bold text-center">
+        {recordedToday.length === 0
+          ? 'No activities yet today'
+          : `Today: ${recordedToday.length} activities, +${waterToday} water`}
       </div>
 
       <div className="w-full flex justify-start">

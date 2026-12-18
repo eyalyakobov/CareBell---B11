@@ -5,6 +5,7 @@ import ProgressBar from '../components/ProgressBar.jsx';
 import Tree from '../components/Tree.jsx';
 import { groupGarden, helpFriendWater } from '../data/fakeData.js';
 import { getGrowthStage } from '../data/treeTypes.js';
+import { DropIcon } from '../components/Icons.jsx';
 
 // Screen 3: Group garden. One tree per member, a shared milestone,
 // and you can help a friend by watering their tree.
@@ -19,7 +20,7 @@ function GroupGardenScreen({ myTreeType, myGrowth, onHelpFriend, onNavigate }) {
   const waterFriend = (member) => {
     setFriendsGrowth(prev => ({ ...prev, [member.id]: prev[member.id] + helpFriendWater }));
     onHelpFriend(helpFriendWater); // helping others also waters my own tree
-    setMessage(`You watered ${member.name}'s tree. Bella will tell them 💧`);
+    setMessage(`You watered ${member.name}'s tree. Bella will tell them.`);
   };
 
   return (
@@ -49,7 +50,7 @@ function GroupGardenScreen({ myTreeType, myGrowth, onHelpFriend, onNavigate }) {
                   className="bg-white mt-2 px-3 py-1 text-sm font-semibold cursor-pointer"
                   onClick={() => waterFriend(member)}
                 >
-                  💧 Water
+                  <span className="text-[#235a38]"><DropIcon size={14} /></span> Water
                 </button>
               )}
             </div>

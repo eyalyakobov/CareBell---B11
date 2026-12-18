@@ -20,7 +20,7 @@ function MyGardenScreen({ treeType, growth, onNavigate }) {
         />
       ) : (
         <div className="w-full bg-white p-4 text-xl font-bold text-center">
-          Your tree is fully grown! {treeTypes[treeType].fruitIcon}
+          Your tree is fully grown!
         </div>
       )}
 
