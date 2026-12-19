@@ -11,5 +11,6 @@ npm run dev
 
 ## טכנולוגיות
 
-- React + Vite
+- JavaScript (ללא ספריות)
+- Vite
 - Tailwind CSS
