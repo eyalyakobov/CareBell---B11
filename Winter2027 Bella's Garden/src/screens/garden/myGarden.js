@@ -1,7 +1,7 @@
-import { screenLayout, menuButton, progressBar } from '../components/ui.js';
-import { tree } from '../components/tree.js';
-import { appData } from '../data/dataService.js';
-import { treeTypes, getGrowthStage, getNextStage } from '../data/treeTypes.js';
+import { screenLayout, menuButton, progressBar } from '../../components/ui.js';
+import { tree } from '../../components/tree.js';
+import { appData } from '../../data/dataService.js';
+import { treeTypes, getGrowthStage, getNextStage } from '../../data/treeTypes.js';
 
 // Screen 3: Personal garden. No weekly goal, only progress to the next stage.
 export function myGardenScreen(state) {

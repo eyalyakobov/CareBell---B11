@@ -1,5 +1,5 @@
-import { screenLayout, menuButton, dropIcon } from '../components/ui.js';
-import { appData } from '../data/dataService.js';
+import { screenLayout, menuButton, dropIcon } from '../../components/ui.js';
+import { appData } from '../../data/dataService.js';
 
 // The activities Bella suggests today
 const suggestedIds = ['movement', 'videoCall', 'bella', 'games'];

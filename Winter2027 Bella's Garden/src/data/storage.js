@@ -6,7 +6,12 @@ export function loadSavedState() {
   if (text === null) {
     return null;
   }
-  const saved = JSON.parse(text);
+  let saved;
+  try {
+    saved = JSON.parse(text);
+  } catch (error) {
+    return null; // the saved text is broken, start a new garden
+  }
 
   // "Today's activities" start again every new day
   const today = new Date().toDateString();

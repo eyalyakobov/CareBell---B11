@@ -1,7 +1,7 @@
-import { screenLayout, menuButton, progressBar, dropIcon } from '../components/ui.js';
-import { tree } from '../components/tree.js';
-import { appData } from '../data/dataService.js';
-import { getGrowthStage } from '../data/treeTypes.js';
+import { screenLayout, menuButton, progressBar, dropIcon } from '../../components/ui.js';
+import { tree } from '../../components/tree.js';
+import { appData } from '../../data/dataService.js';
+import { getGrowthStage } from '../../data/treeTypes.js';
 
 // Screen 5: Group garden. One tree per member, a shared milestone, and watering a friend.
 export function groupGardenScreen(state) {
@@ -15,25 +15,35 @@ export function groupGardenScreen(state) {
     let growth = state.friendsGrowth[member.id];
     let name = member.name;
     let waterButton = '';
+    let picture = '';
+    let stageName = '';
 
     if (member.isMe) {
-      type = state.treeType || 'apple';
+      type = state.treeType;
       growth = state.growth;
       name = 'You';
     } else {
       waterButton = `
-        <button onclick="waterFriend(${member.id})" class="bg-white mt-2 px-3 py-1 text-sm font-semibold cursor-pointer">
-          <span class="text-[#235a38]">${dropIcon(14)}</span> Water
+        <button onclick="waterFriend(${member.id})" class="bg-white mt-2 px-5 py-3 text-lg font-semibold cursor-pointer">
+          <span class="text-[#235a38]">${dropIcon(20)}</span> Water
         </button>`;
     }
     total += growth;
 
+    // Before choosing a tree, the user has no tree to show
+    if (type === null) {
+      picture = `<div class="w-[130px] h-[130px] flex items-center justify-center text-white text-center">No tree yet</div>`;
+    } else {
+      picture = tree(type, growth, 130);
+      stageName = getGrowthStage(growth).name;
+    }
+
     trees += `
       <div class="flex flex-col items-center">
-        ${tree(type, growth, 130)}
+        ${picture}
         <div class="bg-white px-3 py-1 font-bold mt-2 text-center">
           ${name}
-          <div class="text-sm font-normal">${getGrowthStage(growth).name}</div>
+          <div class="text-sm font-normal">${stageName}</div>
         </div>
         ${waterButton}
       </div>`;

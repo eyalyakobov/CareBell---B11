@@ -1,6 +1,6 @@
-import { screenLayout, menuButton } from '../components/ui.js';
-import { tree } from '../components/tree.js';
-import { treeTypes } from '../data/treeTypes.js';
+import { screenLayout, menuButton } from '../../components/ui.js';
+import { tree } from '../../components/tree.js';
+import { treeTypes } from '../../data/treeTypes.js';
 
 // Screen 2: Choose your tree (shown the first time you open your garden)
 export function chooseTreeScreen() {

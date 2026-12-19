@@ -2,11 +2,11 @@ import './style.css';
 import { appData, loadData } from './data/dataService.js';
 import { loadSavedState, saveState } from './data/storage.js';
 import { homeScreen } from './screens/home.js';
-import { chooseTreeScreen } from './screens/chooseTree.js';
-import { myGardenScreen } from './screens/myGarden.js';
-import { activitiesScreen } from './screens/activities.js';
-import { groupGardenScreen } from './screens/groupGarden.js';
-import { newGardenScreen } from './screens/newGarden.js';
+import { chooseTreeScreen } from './screens/garden/chooseTree.js';
+import { myGardenScreen } from './screens/garden/myGarden.js';
+import { activitiesScreen } from './screens/garden/activities.js';
+import { groupGardenScreen } from './screens/group/groupGarden.js';
+import { newGardenScreen } from './screens/group/newGarden.js';
 
 // All the app's data is kept in one object
 const state = {
@@ -85,13 +85,14 @@ function waterFriend(memberId) {
       state.friendsGrowth[memberId] += appData.helpFriendWater;
       state.growth += appData.helpFriendWater;
       state.groupMessage = 'You watered ' + members[i].name + "'s tree. Bella will tell them.";
+      appData.groupGarden.recentActivity.unshift('You watered ' + members[i].name + "'s tree");
     }
   }
   render();
 }
 
 function createGarden() {
-  const gardenName = document.getElementById('gardenName').value;
+  const gardenName = document.getElementById('gardenName').value.trim();
   if (gardenName === '') {
     alert('Please write a name for the garden');
     return;

@@ -1,4 +1,4 @@
-import { screenLayout, menuButton } from '../components/ui.js';
+import { screenLayout, menuButton } from '../../components/ui.js';
 
 // Screen 6: Create a new group garden (not saved for real yet)
 export function newGardenScreen(state) {
