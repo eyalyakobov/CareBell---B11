@@ -1,28 +1,38 @@
 import { screenLayout, menuButton, dropIcon } from '../components/ui.js';
-import { activities } from '../data/fakeData.js';
+import { appData } from '../data/dataService.js';
 
-// Screen 4: Today's activities. Bella suggests activities as big buttons.
+// The activities Bella suggests today
+const suggestedIds = ['movement', 'videoCall', 'bella', 'games'];
+
+// Screen 4: Today's activities, shown as big buttons.
 // CareBell records them automatically; here pressing a card stands for doing it.
 export function activitiesScreen(state) {
-  const suggestions = activities.filter(a => ['movement', 'videoCall', 'bella', 'games'].includes(a.id));
-  const waterToday = state.recordedToday.reduce((sum, item) => sum + item.water, 0);
+  let cards = '';
+  for (let i = 0; i < appData.activities.length; i++) {
+    const activity = appData.activities[i];
+    if (suggestedIds.includes(activity.id)) {
+      cards += `
+        <button onclick="doActivity('${activity.id}')" class="bg-white border-2 border-[#235a38] rounded-2xl p-6 flex flex-col items-center gap-3 cursor-pointer hover:bg-[#e3f3e3]">
+          <span class="text-2xl font-bold text-center">${activity.name}</span>
+          <span class="bg-[#235a38] text-white text-lg font-bold px-4 py-1 rounded-full">+${activity.water} ${dropIcon(16)}</span>
+        </button>`;
+    }
+  }
 
-  const cards = suggestions.map(a => `
-    <button data-activity="${a.id}" class="bg-white border-2 border-[#235a38] rounded-2xl p-6 flex flex-col items-center gap-3 cursor-pointer hover:bg-[#e3f3e3]">
-      <span class="text-2xl font-bold text-center">${a.name}</span>
-      <span class="bg-[#235a38] text-white text-lg font-bold px-4 py-1 rounded-full">+${a.water} ${dropIcon()}</span>
-    </button>`).join('');
+  // Count today's water
+  let waterToday = 0;
+  for (let i = 0; i < state.recordedToday.length; i++) {
+    waterToday += state.recordedToday[i].water;
+  }
 
-  const summary = state.recordedToday.length === 0
-    ? 'No activities yet today'
-    : `Today: ${state.recordedToday.length} activities, +${waterToday} water`;
+  let summary = 'No activities yet today';
+  if (state.recordedToday.length > 0) {
+    summary = 'Today: ' + state.recordedToday.length + ' activities, +' + waterToday + ' water';
+  }
 
-  return screenLayout({
-    title: "Today's activities",
-    subtitle: 'Bella suggests for today',
-    content: `
-      <div class="w-full grid grid-cols-2 gap-4">${cards}</div>
-      <div class="w-full bg-white p-4 text-xl font-bold text-center">${summary}</div>
-      <div class="w-full flex justify-start">${menuButton('Back to garden', 'garden')}</div>`,
-  });
+  const content = `
+    <div class="w-full grid grid-cols-2 gap-4">${cards}</div>
+    <div class="w-full bg-white p-4 text-xl font-bold text-center">${summary}</div>
+    <div class="w-full flex justify-start">${menuButton('Back to garden', 'garden')}</div>`;
+  return screenLayout("Today's activities", 'Bella suggests for today', content);
 }

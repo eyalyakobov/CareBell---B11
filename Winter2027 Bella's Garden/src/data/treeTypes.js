@@ -1,4 +1,4 @@
-// Tree types a user can choose from
+// The tree types a user can choose from
 export const treeTypes = {
   apple: { name: 'Apple', leaves: ['#3f7a4a', '#4f8f58', '#6aa36a'], fruit: '#e0645a', blossom: '#f7d6e0' },
   orange: { name: 'Orange', leaves: ['#2f6b3a', '#3d8048', '#559959'], fruit: '#f39a2b', blossom: '#ffffff' },
@@ -15,15 +15,23 @@ export const growthStages = [
   { stage: 5, name: 'Fruit', minGrowth: 55, message: 'Your tree is full of fruit!' },
 ];
 
+// Returns the stage the tree is in now
 export function getGrowthStage(growth) {
   let current = growthStages[0];
-  for (const s of growthStages) {
-    if (growth >= s.minGrowth) current = s;
+  for (let i = 0; i < growthStages.length; i++) {
+    if (growth >= growthStages[i].minGrowth) {
+      current = growthStages[i];
+    }
   }
   return current;
 }
 
-// The next stage, or null when the tree is fully grown
+// Returns the next stage, or null when the tree is fully grown
 export function getNextStage(growth) {
-  return growthStages.find(s => s.minGrowth > growth) || null;
+  for (let i = 0; i < growthStages.length; i++) {
+    if (growthStages[i].minGrowth > growth) {
+      return growthStages[i];
+    }
+  }
+  return null;
 }

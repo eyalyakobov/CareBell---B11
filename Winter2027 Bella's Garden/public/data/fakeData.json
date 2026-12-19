@@ -1,0 +1,28 @@
+{
+  "currentUser": { "name": "Rachel" },
+  "myGarden": { "title": "My Garden", "membersCount": 1 },
+  "activities": [
+    { "id": "movement", "type": "physical", "name": "Movement video", "water": 5 },
+    { "id": "videoCall", "type": "social", "name": "Video call with friends", "water": 3 },
+    { "id": "bella", "type": "mind", "name": "Talk to Bella", "water": 3 },
+    { "id": "news", "type": "mind", "name": "Listen to the news", "water": 2 },
+    { "id": "games", "type": "mind", "name": "Play a game", "water": 2 }
+  ],
+  "helpFriendWater": 2,
+  "groupGarden": {
+    "title": "Morning Walk Friends",
+    "manager": "Shimon",
+    "milestone": { "name": "Coffee meetup", "goal": 250 },
+    "members": [
+      { "id": 1, "name": "Rachel", "isMe": true },
+      { "id": 2, "name": "Shimon", "treeType": "orange", "growth": 60 },
+      { "id": 3, "name": "Miriam", "treeType": "lemon", "growth": 42 },
+      { "id": 4, "name": "Yossi", "treeType": "olive", "growth": 4 }
+    ],
+    "recentActivity": [
+      "Shimon watched a movement video",
+      "Yossi talked to Bella",
+      "Miriam met friends via video call"
+    ]
+  }
+}

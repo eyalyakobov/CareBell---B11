@@ -1,15 +1,18 @@
 import { treeTypes, getGrowthStage } from '../data/treeTypes.js';
 
+// Places for the flowers or fruit on a grown tree
 const spots = [
   [70, 60], [120, 45], [160, 70], [55, 100], [100, 95],
   [145, 105], [80, 130], [125, 135], [170, 125], [100, 60],
 ];
 
-// SVG tree in five stages: sprout -> seedling -> tree -> blossom -> fruit
-export function tree(type = 'apple', growth = 0, size = 220) {
+// Draws a tree as SVG: sprout -> seedling -> tree -> blossom -> fruit
+export function tree(type, growth, size) {
   const colors = treeTypes[type];
-  const { stage } = getGrowthStage(growth);
-  const [dark, mid, light] = colors.leaves;
+  const stage = getGrowthStage(growth).stage;
+  const dark = colors.leaves[0];
+  const mid = colors.leaves[1];
+  const light = colors.leaves[2];
   let shape = '';
 
   if (stage === 1) {
@@ -30,9 +33,18 @@ export function tree(type = 'apple', growth = 0, size = 220) {
       <circle cx="135" cy="108" r="32" fill="${mid}"/>
       <circle cx="110" cy="80" r="32" fill="${light}"/>`;
   } else {
-    const dots = spots.map(([x, y]) => stage === 4
-      ? `<circle cx="${x}" cy="${y}" r="6" fill="${colors.blossom}" stroke="#e8a6b8" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2" fill="#f2c94c"/>`
-      : `<circle cx="${x}" cy="${y}" r="7" fill="${colors.fruit}"/>`).join('');
+    // Stage 4 has flowers, stage 5 has fruit
+    let dots = '';
+    for (let i = 0; i < spots.length; i++) {
+      const x = spots[i][0];
+      const y = spots[i][1];
+      if (stage === 4) {
+        dots += `<circle cx="${x}" cy="${y}" r="6" fill="${colors.blossom}" stroke="#e8a6b8" stroke-width="1"/>`;
+        dots += `<circle cx="${x}" cy="${y}" r="2" fill="#f2c94c"/>`;
+      } else {
+        dots += `<circle cx="${x}" cy="${y}" r="7" fill="${colors.fruit}"/>`;
+      }
+    }
     shape = `
       <rect x="98" y="130" width="24" height="80" fill="#7a5233"/>
       <circle cx="110" cy="85" r="70" fill="${dark}"/>
