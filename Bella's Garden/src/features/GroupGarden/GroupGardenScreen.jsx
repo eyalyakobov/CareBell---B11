@@ -3,20 +3,18 @@ import ScreenLayout from '../../shared-components/ScreenLayout.jsx';
 import MenuButton from '../../shared-components/MenuButton.jsx';
 import ProgressBar from '../../shared-components/ProgressBar.jsx';
 import FriendTree from './FriendTree.jsx';
-import { initFriends, calcGroupTotal, waterFriend } from './groupService.js';
+import { calcGroupTotal } from './groupService.js';
 import { groupGarden, helpFriendWater } from '../../data/fakeData.js';
 
 // Screen 3: Group garden. One tree per member, a shared milestone,
 // and you can help a friend by watering their tree.
-function GroupGardenScreen({ myTreeType, myGrowth, onHelpFriend, onNavigate }) {
-  const [friendsGrowth, setFriendsGrowth] = useState(initFriends(groupGarden.members));
+function GroupGardenScreen({ myTreeType, myGrowth, friendsGrowth, onHelpFriend, onNavigate }) {
   const [message, setMessage] = useState('');
 
   const groupTotal = calcGroupTotal(myGrowth, friendsGrowth);
 
   const handleWater = (member) => {
-    setFriendsGrowth(prev => waterFriend(prev, member.id, helpFriendWater));
-    onHelpFriend(helpFriendWater); // helping others also waters my own tree
+    onHelpFriend(member.id, helpFriendWater);
     setMessage(`You watered ${member.name}'s tree. Bella will tell them.`);
   };
 

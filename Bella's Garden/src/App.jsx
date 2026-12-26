@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import './App.css';
 import ComponentSwitcher from './ComponentSwitcher.jsx';
+import { initFriends, waterFriend } from './features/GroupGarden/groupService.js';
 
 // Keeps the shared state. ComponentSwitcher shows the current screen.
 function App() {
@@ -8,6 +9,7 @@ function App() {
   const [treeType, setTreeType] = useState(null); // null = no tree chosen yet
   const [growth, setGrowth] = useState(0);        // new trees start as a sprout
   const [recordedToday, setRecordedToday] = useState([]);
+  const [friendsGrowth, setFriendsGrowth] = useState(initFriends());
 
   // First visit to "My garden" goes to choosing a tree
   const navigate = (target) => {
@@ -25,6 +27,12 @@ function App() {
 
   const grow = (amount) => setGrowth(prev => prev + amount);
 
+  // Helping others also waters my own tree
+  const helpFriend = (friendId, amount) => {
+    setFriendsGrowth(prev => waterFriend(prev, friendId, amount));
+    grow(amount);
+  };
+
   // CareBell records the activity automatically and the tree gets water
   const recordActivity = (activity) => {
     const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -38,9 +46,10 @@ function App() {
       treeType={treeType}
       growth={growth}
       recordedToday={recordedToday}
+      friendsGrowth={friendsGrowth}
       onNavigate={navigate}
       onChooseTree={chooseTree}
-      onGrow={grow}
+      onHelpFriend={helpFriend}
       onRecord={recordActivity}
     />
   );
